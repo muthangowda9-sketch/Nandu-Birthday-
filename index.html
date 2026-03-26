@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Nanduu Maa ❤️ My Forever Love</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(-45deg, #ff9a9e, #fecfef, #fecfef, #a8edea);
+            background-size: 400% 400%;
+            animation: gradientShift 12s ease infinite;
+            height: 100vh;
+            position: relative;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Elements */
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .float-item {
+            position: absolute;
+            animation: floatUp 10s infinite linear;
+            opacity: 0.7;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+            10% { opacity: 1; transform: scale(1); }
+            90% { opacity: 1; }
+            100% {
+                transform: translateY(-100px) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Main Container */
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Photo Upload */
+        .photo-section {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .photo-frame {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            border: 10px solid rgba(255,255,255,0.8);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            margin: 0 auto 20px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+        }
+
+        .photo-frame:hover {
+            transform: scale(1.08) rotate(5deg);
+            box-shadow: 0 40px 80px rgba(255,107,157,0.4);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #ff6b9d, #ffd93d);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3em;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .name-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4em;
+            background: linear-gradient(45deg, #ff6b9d, #ffd93d, #ff6b9d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            animation: nameGlow 2s ease-in-out infinite alternate;
+            text-shadow: 0 0 30px rgba(255,107,157,0.6);
+        }
+
+        @keyframes nameGlow {
+            0% { filter: drop-shadow(0 0 10px #ff6b9d); }
+            100% { filter: drop-shadow(0 0 20px #ffd93d); }
+        }
+
+        /* Message Cards */
+        .messages-container {
+            max-width: 700px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .message-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 35px;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .message-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.6s;
+        }
+
+        .message-card:hover::before {
+            left: 100%;
+        }
+
+        .message-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: #ff6b9d;
+            box-shadow: 0 30px 60px rgba(255,107,157,0.3);
+        }
+
+        .message-header {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2em;
+            color: #e91e63;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .message-card.open .message-header {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .message-content {
+            font-size: 1.3em;
+            color: #333;
+            line-height: 1.8;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            opacity: 0;
+        }
+
+        .message-card.open .message-content {
+            max-height: 500px;
+            opacity: 1;
+            margin-top: 20px;
+        }
+
+        .message-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2em;
+            transition: transform 0.3s ease;
+        }
+
+        .message-card.open .message-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Control Buttons */
+        .controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        .control-btn {
+            background: rgba(255,255,255,0.9);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .control-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ff6b9d;
+            animation: confettiFall 3s linear infinite;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .photo-frame { width: 220px; height: 220px; }
+            .name-title { font-size: 3em; }
+            .message-card { padding: 25px 20px; }
+            .controls { top: 10px; right: 10px; flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div id="loginPage" style="
+    position: fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background: linear-gradient(45deg,#ff9a9e,#fecfef);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+">
+
+    <div style="
+        background:white;
+        padding:40px;
+        border-radius:20px;
+        text-align:center;
+        box-shadow:0 20px 40px rgba(0,0,0,0.2);
+        width:300px;
+    ">
+        <h2 style="margin-bottom:20px;">Login 💖</h2>
+
+        <input id="userId" type="text" placeholder="Enter ID"
+        style="width:100%; padding:10px; margin-bottom:15px; border-radius:10px; border:1px solid #ccc;">
+
+        <input id="password" type="password" placeholder="Enter Password"
+        style="width:100%; padding:10px; margin-bottom:15px; border-radius:10px; border:1px solid #ccc;">
+
+        <button onclick="login()" style="
+            width:100%;
+            padding:10px;
+            border:none;
+            border-radius:10px;
+            background:#ff6b9d;
+            color:white;
+            font-weight:bold;
+            cursor:pointer;
+        ">Login</button>
+
+        <p id="errorMsg" style="color:red; margin-top:10px;"></p>
+    </div>
+</div>
+
+    <!-- Floating Elements -->
+    <div class="floating-elements" id="floatingElements"></div>
+    
+    <!-- Confetti Container -->
+    <div class="confetti" id="confetti"></div>
+
+    <!-- Controls -->
+    <div class="controls">
+        <button class="control-btn" id="musicBtn" onclick="toggleMusic()">🎵 Music</button>
+        <button class="control-btn" onclick="launchConfetti()">🎉 Confetti</button>
+    </div>
+
+    <!-- Music (Silent base64 for demo - replace with your music URL) -->
+    <audio id="bgMusic" loop preload="auto">
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+    <div class="container">
+        <!-- Photo Section -->
+        <div class="photo-section">
+    <div class="photo-frame">
+        <img src="myphoto.jpg" style="width:100%; height:100%; object-fit:cover;">
+    </div>
+
+    <div class="name-title">Nanduu Maa</div>
+</div>
+
+        <!-- Messages -->
+        <div class="messages-container">
+            <div class="message-card" onclick="toggleMessage(this)">
+                <div class="message-icon">▼</div>
+                <div class="message-header">💕 Message #1 - My First Love</div>
+                <div class="message-content">
+                    My dearest Nanduu Maa, from the moment I saw you in 8th, my heart knew you were the one. 
+                    Your smile lights up my darkest days, and your love fills my soul with endless joy. 
+                    Happy Birthday to the hendthii who stole my heart forever! 💖
+                </div>
+            </div>
+
+            <div class="message-card" onclick="toggleMessage(this)">
+                <div class="message-icon">▼</div>
+                <div class="message-header">🌹 Message #2 - Our Beautiful Journey</div>
+                <div class="message-content">
+                    Every moment with you is a treasure. From our first date to every late-night call, 
+                    you've made my life complete. Today, I celebrate YOU - my partner, my love, my everything nanduu maa! 🎂✨
+                </div>
+            </div>
+
+            <div class="message-card" onclick="toggleMessage(this)">
+                <div class="message-icon">▼</div>
+                <div class="message-header">💍 Message #3 - Forever Promise</div>
+                <div class="message-content">
+                    Nanduu Maa, I promise to maa u are the one in my life, and iam promissing maa i will marry u soon dr 
+                    and to build our dreams together. You're my forever, my always, my happy birthday! 
+                    I love you beyond words! 💕💕💕
+                </div>
+            </div>
+
+            <div class="message-card special" onclick="toggleMessage(this)" style="background: linear-gradient(45deg, #ff9a9e, #fecfef);">
+                <div class="message-icon">⭐</div>
+                <div class="message-header">🎁 SURPRISE Message #4 - The Big One!</div>
+                <div class="message-content">
+                    <strong>Special Birthday Wish:</strong><br><br>
+                    Today I want you to know you're not just my love, you're my entire world my life dr. 
+                    Every beat of my heart says your name dr. Let's make this year the best one yet!<br><br>
+                    <em>"You are my sun, my moon, and all my stars" </em><br><br>
+                    💖 Happy Birthday My Hendthii! 💖
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function login() {
+    const id = document.getElementById("userId").value;
+    const pass = document.getElementById("password").value;
+
+    // 👉 Change this ID & password
+    const correctId = "Nanduu";
+    const correctPass = "muthan143";
+
+    if (id === correctId && pass === correctPass) {
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("mainPage").style.display = "block";
+    } else {
+        document.getElementById("errorMsg").innerText = "❌ Invalid ID or Password";
+    }
+}
+        // Initialize floating elements
+        function initFloatingElements() {
+            const elements = ['💖', '💕', '🌹', '✨', '🎂', '💎', '🌟'];
+            const container = document.getElementById('floatingElements');
+            
+            setInterval(() => {
+                const item = document.createElement('div');
+                item.className = 'float-item';
+                item.innerHTML = elements[Math.floor(Math.random() * elements.length)];
+                item.style.left = Math.random() * 100 + 'vw';
+                item.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                item.style.animationDuration = (Math.random() * 5 + 8) + 's';
+                container.appendChild(item);
+                
+                setTimeout(() => item.remove(), 11000);
+            }, 800);
+        }
+
+        // Photo upload
+        document.getElementById('photoInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.getElementById('uploadedPhoto');
+                    img.src = e.target.result;
+                    img.style.display = 'block';
+                    document.getElementById('photoPlaceholder').style.display = 'none';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Toggle message
+        function toggleMessage(card) {
+            card.classList.toggle('open');
+        }
+
+        // Toggle music
+        function toggleMusic() {
+            const music = document.getElementById('bgMusic');
+            const btn = document.getElementById('musicBtn');
+            
+            if (music.paused) {
+                music.play().catch(e => console.log('Music autoplay blocked'));
+                btn.textContent = '🔇 Stop Music';
+                btn.style.background = 'linear-gradient(45deg, #ff6b9d, #e91e63)';
+            } else {
+                music.pause();
+                btn.textContent = '🎵 Play Music';
+                btn.style.background = 'rgba(255,255,255,0.9)';
+            }
+        }
+
+        // Confetti explosion
+        function launchConfetti() {
+            const confetti = document.getElementById('confetti');
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const piece = document.createElement('div');
+                    piece.className = 'confetti-piece';
+                    piece.style.left = Math.random() * 100 + 'vw';
+                    piece.style.background = ['#ff6b9d', '#ffd93d', '#6c5ce7', '#00b894', '#e17055'][Math.floor(Math.random() * 5)];
+                    piece.style.animationDelay = Math.random() * 0.5 + 's';
+                    piece.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    confetti.appendChild(piece);
+                    
+                    setTimeout(() => piece.remove(), 4000);
+                }, i * 20);
+            }
+        }
+
+        // Initialize
+        window.onload = function() {
+            initFloatingElements();
+            // Auto-play confetti on load
+            setTimeout(launchConfetti, 1000);
+        };
+    </script>
+</body>
+</html>
